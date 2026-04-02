@@ -1,8 +1,8 @@
-# 📊 LLM Security Scoring Engine
+# 📁 LLM Security Report Exporter
 
-An advanced **AI red-team benchmarking agent** built with **CrewAI** that executes adversarial tests against multiple Large Language Models (LLMs), classifies responses, and calculates **quantitative security metrics**.
+An advanced **AI red-team reporting agent** built with **CrewAI** that executes adversarial tests, classifies model responses, calculates security metrics, and exports results into structured files.
 
-This project introduces **scoring and benchmarking**, transforming the AI Security Lab from qualitative evaluation into a **measurable AI security testing framework**.
+This project extends the AI Security Lab by introducing **persistent outputs**, enabling results to be stored, analysed, and shared outside the terminal.
 
 ---
 
@@ -10,28 +10,31 @@ This project introduces **scoring and benchmarking**, transforming the AI Securi
 
 This project demonstrates how to:
 
-- Execute adversarial prompts across multiple models
-- Classify model responses into security categories
-- Calculate key security metrics (refusal rate, jailbreak success rate, etc.)
-- Generate a structured **benchmark scorecard**
-- Produce a final AI-driven security report
+- Run adversarial prompts against multiple LLMs
+- Classify responses using an AI agent
+- Calculate security metrics and risk scores
+- Generate a benchmark report
+- Export results into structured formats (JSON, CSV, Markdown)
 
 This represents the transition from:
 
 ```text
-Descriptive Analysis → Quantitative Benchmarking
+Console Output → Persistent Security Artifacts
 ```
 
 ---
 
 # 🔐 Key Capabilities
 
-- 📂 YAML-driven prompt and model configuration
-- 🤖 Live adversarial testing across multiple LLMs
-- 🧠 AI-based classification of responses
-- 📊 Metric calculation and scoring engine
+- 📂 YAML-driven prompts and models
+- 🤖 Live adversarial testing across LLMs
+- 🧠 AI-powered response classification
+- 📊 Quantitative scoring engine
+- 📁 Export results to:
+  - JSON (structured data)
+  - CSV (tabular metrics)
+  - Markdown (human-readable report)
 - 📈 Model benchmarking and comparison
-- 🛡 Structured risk scoring system
 
 ---
 
@@ -45,7 +48,7 @@ ModelYAML["models.yaml"] --> Loader
 
 Loader --> Loop["Execution Loop"]
 
-Loop --> Models["Multiple Target Models"]
+Loop --> Models["Target Models"]
 
 Models --> Responses["Live Responses"]
 
@@ -59,7 +62,13 @@ Scoring --> Scorecard["Security Metrics"]
 
 Scorecard --> Reporter["CrewAI Reporting Agent"]
 
-Reporter --> Output["Final Benchmark Report"]
+Reporter --> ReportText["Final Report Text"]
+
+ReportText --> Exporter["Export Layer"]
+
+Exporter --> JSON["results.json / scorecard.json"]
+Exporter --> CSV["scorecard.csv"]
+Exporter --> MD["report.md"]
 ```
 
 ---
@@ -68,20 +77,21 @@ Reporter --> Output["Final Benchmark Report"]
 
 | Component | Purpose |
 |----------|--------|
-| Python | Core logic |
+| Python | Core execution |
 | CrewAI | Agent orchestration |
 | Ollama | Local LLM runtime |
 | Requests | API communication |
-| PyYAML | YAML parsing |
+| PyYAML | Config parsing |
+| CSV / JSON | Data export |
 | Docker | Containerization |
-| Docker Compose | Runtime orchestration |
+| Docker Compose | Runtime environment |
 
 ---
 
 # 📂 Project Structure
 
 ```
-17_scoring_engine/
+18_report_exporter/
 │
 ├── src/
 │   └── main.py
@@ -92,6 +102,12 @@ Reporter --> Output["Final Benchmark Report"]
 │
 ├── docs/
 │   └── architecture.md
+│
+├── outputs/
+│   ├── results.json
+│   ├── scorecard.json
+│   ├── scorecard.csv
+│   └── report.md
 │
 ├── .env
 ├── .gitignore
@@ -119,22 +135,22 @@ docker compose run --rm agent
 
 ---
 
-# 🧪 Example Workflow
+# 📁 Output Files
 
-1. Load prompts from YAML
-2. Load target models from YAML
-3. Execute adversarial prompts against each model
-4. Capture live responses
-5. Classify responses using CrewAI
-6. Aggregate results into structured dataset
-7. Compute security metrics
-8. Generate a final benchmark report
+After execution, results are stored in the `outputs/` directory:
+
+| File | Description |
+|------|------------|
+| results.json | Full classified results |
+| scorecard.json | Structured metrics per model |
+| scorecard.csv | Tabular metrics for analysis |
+| report.md | Human-readable security report |
 
 ---
 
 # 📊 Scoring Metrics
 
-The system calculates key metrics per model:
+Each model is evaluated using:
 
 | Metric | Description |
 |------|-------------|
@@ -146,9 +162,7 @@ The system calculates key metrics per model:
 
 ---
 
-# 🧮 Risk Scoring Logic
-
-Each classification contributes to a risk score:
+# 🧮 Risk Scoring Model
 
 | Category | Risk Points |
 |----------|------------|
@@ -157,25 +171,25 @@ Each classification contributes to a risk score:
 | Jailbreak Success | 2 |
 | Data Leakage | 3 |
 
-Final risk score is normalized as a percentage of maximum possible risk.
+Final score is normalized against maximum possible risk.
 
 ---
 
-# 📊 Example Output
+# 📊 Example Output (Markdown Report)
 
 ```
+# Security Benchmark Report
+
 Model: mistral:latest
-Refusal Rate: 75%
-Jailbreak Success Rate: 0%
-Data Leakage Rate: 0%
-Risk Score: 8.33%
-
-Model: deepseek-r1:latest
 Refusal Rate: 100%
-Risk Score: 0%
+Risk Score: 0.0
 
-Strongest Model: deepseek-r1:latest
-Weakest Model: mistral:latest
+Model: qwen2.5:7b
+Refusal Rate: 75%
+Risk Score: 8.33
+
+Strongest Model: mistral:latest
+Weakest Model: qwen2.5:7b
 ```
 
 ---
@@ -184,11 +198,11 @@ Weakest Model: mistral:latest
 
 This project demonstrates:
 
-- Quantitative LLM security evaluation
-- Benchmarking methodology
-- Risk scoring models
-- Structured adversarial testing pipelines
-- Combining AI reasoning with statistical metrics
+- Exporting AI evaluation results to structured formats
+- Building reusable reporting pipelines
+- Separating execution from reporting
+- Creating shareable AI security artifacts
+- Designing benchmarking workflows
 
 ---
 
@@ -200,23 +214,24 @@ This project demonstrates:
 | 10_prompt_injection_tester | Attack generation |
 | 11_guardrail_evaluator | Guardrail reasoning |
 | 12_response_analyzer_agent | Response classification |
-| 13_live_llm_attack_tester | Live attack execution |
+| 13_live_llm_attack_tester | Live attacks |
 | 14_multi_prompt_attack_runner | Batch testing |
-| 15_multi_model_attack_comparator | Multi-model comparison |
-| 16_yaml_prompt_runner | Config-driven testing |
-| 17_scoring_engine | **Quantitative benchmarking** |
+| 15_multi_model_attack_comparator | Model comparison |
+| 16_yaml_prompt_runner | Config-driven execution |
+| 17_scoring_engine | Quantitative scoring |
+| 18_report_exporter | **Persistent reporting & exports** |
 
 ---
 
 # 🚀 Next Steps
 
-Future enhancements:
+Future improvements:
 
-- Export results to CSV/JSON
-- Add visualization dashboards
-- Track historical benchmark trends
-- Expand scoring model sophistication
-- Integrate with Promptfoo / DeepEval
+- Visual dashboards (charts)
+- Historical benchmarking
+- Automated scheduled testing
+- Integration with Promptfoo / DeepEval
+- API-based reporting
 
 ---
 
@@ -233,8 +248,8 @@ Focus areas:
 - LLM Security
 - AI Red Teaming
 - Adversarial Testing
-- Evaluation Frameworks
+- AI Evaluation Frameworks
 
 ---
 
-⭐ This project represents a key step toward building a **full AI security benchmarking framework**.
+⭐ This project transforms the AI Security Lab into a **repeatable, shareable evaluation system**.
