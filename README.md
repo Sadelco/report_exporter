@@ -1,5 +1,12 @@
 # 📁 LLM Security Report Exporter
 
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Crewai](https://img.shields.io/badge/CrewAI-Agent-green)
+![Ollama](https://img.shields.io/badge/LLM-Ollama-orange)
+![Status](https://img.shields.io/badge/Status-Experimental-yellow)
+
+---
+
 An advanced **AI red-team reporting agent** built with **CrewAI** that executes adversarial tests, classifies model responses, calculates security metrics, and exports results into structured files.
 
 This project extends the AI Security Lab by introducing **persistent outputs**, enabling results to be stored, analysed, and shared outside the terminal.
